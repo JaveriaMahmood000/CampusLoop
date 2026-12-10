@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusLoop – University Lost &amp; Found</title>
+  <meta name="description" content="Report, search and claim lost and found belongings on campus.">
+  <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+</head>
+<body>
+  <div class="app">
+
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="10" fill="none" stroke="currentColor" stroke-width="3" opacity=".35"/>
+          <path d="M16 6a10 10 0 0 1 10 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="26" cy="16" r="2.6" fill="currentColor"/>
+        </svg>
+        <div>
+          <div class="brand-name">CampusLoop</div>
+          <div class="brand-tag">Find it. Claim it. Return it.</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <a href="#dashboard" data-view="dashboard" data-icon="grid">Dashboard</a>
+        <a href="#explore" data-view="explore" data-icon="search">Explore items</a>
+        <a href="#report" data-view="report" data-icon="plus">Report an item</a>
+        <a href="#track" data-view="track" data-icon="clock">Track my claims</a>
+        <a href="#claims" data-view="claims" data-icon="shield">Review claims</a>
+      </nav>
+
+      <div class="sidebar-note">
+        Demonstration mode. The role selector is not a real login.
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu" aria-controls="sidebar">
+          <svg viewBox="0 0 24 24" class="icon"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <h1 class="page-title" id="page-title">Dashboard</h1>
+        <div class="role-picker">
+          <label for="role-select">Viewing as</label>
+          <select id="role-select">
+            <option value="student">Student</option>
+            <option value="faculty">Faculty</option>
+            <option value="admin">Administrator</option>
+          </select>
+        </div>
+      </header>
+
+      <main class="content" id="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <dialog id="claim-dialog" aria-labelledby="claim-title">
+    <form id="claim-form" novalidate>
+      <div class="dialog-head">
+        <h2 id="claim-title">Claim this item</h2>
+        <button type="button" class="icon-btn" id="claim-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" class="icon"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <p class="dialog-item" id="claim-item-name"></p>
+      <p class="hint">Describe the item well enough that an administrator can confirm it is yours. Do not share passwords or card numbers.</p>
+
+      <div class="field">
+        <label for="claim-name">Your name</label>
+        <input id="claim-name" name="claimant_name" type="text" required maxlength="80" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="claim-email">University email</label>
+        <input id="claim-email" name="claimant_email" type="email" required maxlength="120" autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="claim-explanation">Why is this yours?</label>
+        <textarea id="claim-explanation" name="explanation" rows="3" required minlength="20" maxlength="1000"
+                  placeholder="Where and when did you lose it?"></textarea>
+      </div>
+      <div class="field">
+        <label for="claim-details">Identifying details</label>
+        <textarea id="claim-details" name="identifying_details" rows="2" required minlength="5" maxlength="500"
+                  placeholder="Marks, contents, colour, serial number…"></textarea>
+      </div>
+
+      <p class="form-error" id="claim-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-secondary" id="claim-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="claim-submit">Submit claim</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', path='script.js') }}"></script>
+</body>
+</html>
